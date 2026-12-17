@@ -79,14 +79,19 @@ Optional runtime artwork, fonts, and sounds live in `assets/`. The game falls ba
 
 ## Build a Windows release
 
-Install Python 3.10+ and pygame-ce, then install PyInstaller and build from the repository root:
+On Windows, install Python 3.10+, then build from the repository root. Use
+`python -m PyInstaller` so the build uses the same environment as the game:
 
 ```bash
 python -m pip install pygame-ce pyinstaller
-pyinstaller --noconfirm SnekQuest.spec
+python -m PyInstaller --noconfirm SnekQuest.spec
 ```
 
-The playable folder is created at `dist/SnekQuest/`. Zip the entire folder for itch.io; keep generated `build/` and `dist/` output out of GitHub.
+Start `dist/SnekQuest/SnekQuest.exe`. Keep the executable and its support files
+together: zip the entire `dist/SnekQuest/` folder for itch.io, not just the
+executable. Keep generated `build/` and `dist/` output out of GitHub.
+PyInstaller builds for the operating system it runs on; build on Windows
+for a Windows executable.
 
 ## Finish Checklist
 - Play through every level group at each speed setting: normal gates, Tetris arenas, sacrifice arenas, escape, and final boss.

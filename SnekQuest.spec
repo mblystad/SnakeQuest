@@ -25,6 +25,7 @@ exe = EXE(
     pyz,
     a.scripts,
     [],
+    exclude_binaries=True,  # COLLECT creates the one-folder release.
     name='SnekQuest',
     debug=False,
     bootloader_ignore_signals=False,
